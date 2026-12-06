@@ -1,6 +1,5 @@
 using Attractions.Data;
 using Attractions.Helpers;
-using Attractions.Menus;
 using Attractions.Models;
 using Attractions.Services;
 
@@ -183,7 +182,7 @@ public static class ApiMapper
             offer.Price,
             offer.Date.ToString("yyyy-MM-dd"),
             offer.Status,
-            ConsoleHelper.FormatOfferStatus(offer),
+            DomainValueHelper.FormatOfferStatus(offer),
             offer.IsToday,
             offer.IsFuturePlanned,
             offer.IsAvailableForUser,
@@ -313,7 +312,7 @@ public static class ApiMapper
             order.CustomerEmail,
             order.TicketsCount,
             order.PaymentMethod,
-            ConsoleHelper.FormatPaymentMethod(order.PaymentMethod),
+            DomainValueHelper.FormatPaymentMethod(order.PaymentMethod),
             order.PricePerPerson,
             order.RegularGrossPrice,
             order.SubtotalAfterCategoryDiscounts,

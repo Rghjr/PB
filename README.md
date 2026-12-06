@@ -1,6 +1,6 @@
 # Attractions – System Rezerwacji Atrakcji, Ofert Grupowych i Weryfikacji Kompatybilności (REST API + Web SPA)
 
-Aplikacja napisana w języku **C# (.NET 10 / ASP.NET Core)** z wykorzystaniem programowania obiektowego (**OOP**, zasady **SOLID**, inicjalizacja modeli przez konstruktory) oraz zapytań **LINQ**. System udostępnia kompletne **REST API** oraz nowoczesny **interfejs webowy (Single-Page Application)** dla klientów i organizatorów, a także wspiera klasyczny tryb konsolowy (`--console`).
+Aplikacja napisana w języku **C# (.NET 10 / ASP.NET Core)** z wykorzystaniem programowania obiektowego (**OOP**, zasady **SOLID**, inicjalizacja modeli przez konstruktory) oraz zapytań **LINQ**. System udostępnia kompletne **REST API**, nowoczesny **interfejs webowy (Single-Page Application)** dla klientów i organizatorów oraz zestaw **testów jednostkowych xUnit** (`Attractions.Tests`).
 
 Projekt obsługuje atrakcje turystyczne Krakowa, Wzgórza Wawelskiego i Małopolski, dynamiczny słownik cech zapisany w pliku JSON (`Features.json`), weryfikację kompatybilności ofert i całych pakietów względem profilu uczestnika/grupy (`ParticipantProfile`), limity pojemności i oferty ściśle grupowe (np. 4-osobowe) oraz wielopoziomowy kalkulator zniżek biletowych.
 
@@ -47,61 +47,57 @@ dotnet --version
 Otwórz terminal (**PowerShell**, **CMD** lub **Git Bash**), przejdź do wybranego katalogu (np. na Pulpit) i wykonaj polecenia:
 
 ```powershell
-git clone https://github.com/Rghjr/PB.git
-cd PB
+git clone https://github.com/pk-pb-proj-s-2627z/dzdzownica.git
+cd dzdzownica
 ```
+*(Alternatywny mirror projektu: `git clone https://github.com/Rghjr/PB.git`)*
 
 #### Sposób B – pobranie paczki ZIP (bez programu Git)
-1. Wejdź na stronę repozytorium w przeglądarce: [https://github.com/Rghjr/PB](https://github.com/Rghjr/PB).
+1. Wejdź na stronę repozytorium w przeglądarce: [https://github.com/pk-pb-proj-s-2627z/dzdzownica](https://github.com/pk-pb-proj-s-2627z/dzdzownica) (lub mirror: [https://github.com/Rghjr/PB](https://github.com/Rghjr/PB)).
 2. Kliknij zielony przycisk **`<> Code`**, a następnie wybierz **`Download ZIP`**.
 3. Rozpakuj pobrane archiwum `.zip` do dowolnego folderu na dysku.
 4. Otwórz terminal wewnątrz rozpakowanego folderu (w systemie Windows: kliknij prawym przyciskiem myszy w folderze i wybierz **„Otwórz w terminalu”**).
 
 ---
 
-### Krok 2: Kompilacja i uruchomienie aplikacji Web + REST API
+### Krok 2: Kompilacja, testy jednostkowe i uruchomienie aplikacji Web + REST API
 
 #### Opcja 1 – Uruchomienie z terminala (wiersza poleceń)
 
-Będąc w głównym katalogu projektu (tam, gdzie znajduje się plik `Projekt Biznesowy.slnx`), wykonaj:
+Będąc w głównym katalogu projektu (tam, gdzie znajduje się plik solucji `Attractions.sln`), wykonaj:
 
 ```powershell
 dotnet build
+dotnet test
 dotnet run --project Attractions
 ```
 
-Po uruchomieniu w konsoli pojawi się komunikat:
+Po uruchomieniu w konsoli pojawi się komunikat (port domyślny `5150`, przy czym frontend używa ścieżek relatywnych `/api/...`, więc aplikacja działa na dowolnym porcie):
 ```text
 Now listening on: http://localhost:5150
 Application started. Press Ctrl+C to shut down.
 ```
 
-Otwórz w przeglądarce adres:
+Otwórz w przeglądarce adres wyświetlony w terminalu (domyślnie):
 👉 **[http://localhost:5150](http://localhost:5150)**
 
 Aby zatrzymać serwer, naciśnij w terminalu kombinację klawiszy **`Ctrl + C`**.
 
-#### Opcja 2 – Uruchomienie w Visual Studio lub Cursorze
-1. Otwórz plik solucji **`Projekt Biznesowy.slnx`** w programie Visual Studio lub otwórz cały folder w edytorze Cursor / VS Code.
-2. Upewnij się, że jako projekt startowy wybrany jest profil **`Attractions.Web`**.
-3. Naciśnij klawisz **`F5`** (lub `Ctrl + F5`) – projekt skompiluje się, uruchomi serwer na porcie `5150` i automatycznie otworzy stronę w przeglądarce.
-
-#### Opcja 3 – Uruchomienie w klasycznym trybie konsolowym (CLI)
-Aplikacja zachowuje pełną obsługę interaktywnego menu konsolowego. Aby uruchomić wersję terminalową zamiast serwera WWW, dodaj argument `--console`:
-
-```powershell
-dotnet run --project Attractions -- --console
-```
+#### Opcja 2 – Uruchomienie w Visual Studio, JetBrains Rider lub Cursorze
+1. Otwórz standardowy plik solucji **`Attractions.sln`** w programie Visual Studio / Rider lub otwórz cały folder w edytorze Cursor / VS Code.
+2. Upewnij się, że jako projekt startowy ustawiony jest **`Attractions`** (profil **`Attractions.Web`**).
+3. Naciśnij klawisz **`F5`** (lub `Ctrl + F5`) – projekt skompiluje się, uruchomi serwer i automatycznie otworzy stronę w przeglądarce.
+4. Testy jednostkowe możesz uruchomić w oknie **Test Explorer** lub poleceniem `dotnet test`.
 
 ---
 
 ## 3. Architektura i struktura projektu
 
 ```text
-Projekt Biznesowy/
+dzdzownica/
 │
-├── Attractions/
-│   ├── Controllers/                 # Kontrolery ASP.NET Core REST API
+├── Attractions/                     # Główny projekt ASP.NET Core Web API + SPA
+│   ├── Controllers/                 # Kontrolery REST API
 │   │   ├── AttractionsController.cs # Endpointy CRUD i walidacji atrakcji
 │   │   ├── OffersController.cs      # Endpointy ofert, dodatków i powiązań N:M
 │   │   ├── FeaturesController.cs    # Endpointy słownika cech (Features.json)
@@ -131,7 +127,7 @@ Projekt Biznesowy/
 │   │   └── Api/                     # Kontrakty JSON i mapper warstwy REST API
 │   │
 │   ├── Helpers/
-│   │   └── DomainValueHelper.cs     # Wspólne parsowanie, walidacja i normalizacja danych
+│   │   └── DomainValueHelper.cs     # Wspólne parsowanie, walidacja i formatowanie domenowe
 │   │
 │   ├── Data/
 │   │   ├── Features.json            # Dynamiczny słownik cech i wymagań
@@ -148,13 +144,20 @@ Projekt Biznesowy/
 │   │   ├── OfferExtensionService.cs # Konfiguracja pakietu i symulacja kompatybilności
 │   │   └── OrderService.cs          # Walidacja pojemności, profilu i składanie zamówień
 │   │
-│   ├── Menus/                       # Warstwa interfejsu dla trybu konsolowego (--console)
-│   └── wwwroot/                     # Warstwa frontendowa SPA (HTML5 + CSS3 + ES Modules)
-│       ├── index.html
-│       ├── css/styles.css
-│       └── js/ (app.js, api.js, state.js, ui.js, organizer.js)
+│   ├── wwwroot/                     # Warstwa frontendowa SPA (HTML5 + CSS3 + ES Modules)
+│   │   ├── index.html
+│   │   ├── css/styles.css
+│   │   └── js/ (app.js, api.js, state.js, ui.js, organizer.js)
+│   │
+│   └── Program.cs                   # Konfiguracja serwera ASP.NET Core, DI i plików statycznych
 │
-├── Projekt Biznesowy.slnx
+├── Attractions.Tests/               # Testy jednostkowe xUnit
+│   ├── PricingAndDiscountsTests.cs  # Testy wyceny pakietów, ulg biletowych i rabatów grupowych
+│   ├── FeatureCompatibilityTests.cs # Testy dziedziczenia cech, dodatków i agregacji pakietów
+│   ├── ServicesAndOrdersTests.cs    # Testy serwisów CRUD, relacji N:M, pojemności i zamówień
+│   └── TestInfrastructure.cs        # Izolacja stanu i tymczasowych plików JSON w testach
+│
+├── Attractions.sln                  # Klasyczny plik solucji Visual Studio (.sln)
 └── README.md
 ```
 
@@ -217,10 +220,13 @@ Projekt Biznesowy/
 | `POST` | `/api/attractions/{id}/validate` | Weryfikuje dostępność atrakcji względem `ParticipantProfile` |
 | `GET` | `/api/offers?filter=...` | Pobiera oferty (`available`, `all`, `planned`, `today`, `withdrawn`, `group`, `group4`) |
 | `POST` | `/api/offers/search` | Wyszukuje i weryfikuje oferty względem przekazanego profilu uczestnika |
+| `GET / POST` | `/api/offers/{id}[/details-with-profile]` | Pobiera pełne szczegóły oferty (opcjonalnie z oceną zgodności z profilem) |
+| `POST` | `/api/offers/{id}/validate` | Weryfikuje kompatybilność pojedynczej oferty z `ParticipantProfile` |
 | `POST / PUT / DELETE` | `/api/offers[/{id}]` | Tworzenie, edycja i usuwanie ofert |
 | `POST` | `/api/offers/{id}/withdraw` | Wycofuje ofertę i usuwa jej aktywne powiązania |
 | `GET / POST / PUT / DELETE` | `/api/offers/{offerId}/addons[/{addonId}]` | Zarządzanie dodatkami oferty i ich modyfikatorami cech |
-| `POST / DELETE` | `/api/offers/relations` | Łączenie i rozłączanie dwukierunkowych powiązań ofert N:M |
+| `GET / POST / DELETE` | `/api/offers/[{id}/]relations` | Pobieranie, łączenie i rozłączanie dwukierunkowych powiązań ofert N:M |
+| `GET` | `/api/packages/discount-policy` | Zwraca tabelę kategorii biletowych i progów rabatu grupowego |
 | `POST` | `/api/packages/evaluate` | Wylicza ceny, zniżki grupowe, cechy pakietu i raport kompatybilności |
 | `POST` | `/api/packages/preview-change` | Symuluje wpływ dodania dodatku lub oferty powiązanej na kompatybilność |
-| `GET / POST` | `/api/orders` | Przeglądanie oraz składanie zamówień z pełną walidacją biznesową |
+| `GET / POST` | `/api/orders[/{id}]` | Przeglądanie oraz składanie zamówień z pełną walidacją biznesową |

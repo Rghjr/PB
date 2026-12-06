@@ -17,6 +17,23 @@ public static class InMemoryData
     public static List<Offer> Offers { get; set; } = new();
     public static List<Order> Orders { get; set; } = new();
 
+    public static void Reset()
+    {
+        lock (SyncRoot)
+        {
+            Features = new List<FeatureDefinition>();
+            Attractions = new List<Attraction>();
+            Offers = new List<Offer>();
+            Orders = new List<Order>();
+
+            _lastAttractionId = 0;
+            _lastOfferId = 0;
+            _lastAddonId = 0;
+            _lastOrderId = 0;
+            _lastFeatureId = 0;
+        }
+    }
+
     public static int GetNextFeatureId() =>
         ComputeNextId(Features, f => f.Id, ref _lastFeatureId);
 

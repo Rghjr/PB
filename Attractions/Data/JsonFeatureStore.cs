@@ -83,6 +83,17 @@ public static class JsonFeatureStore
 
     public static string LastWarningMessage { get; private set; } = string.Empty;
 
+    public static void SetCustomDataDirectory(string? directoryPath)
+    {
+        if (string.IsNullOrWhiteSpace(directoryPath))
+        {
+            _resolvedDataDirectory = null;
+            return;
+        }
+
+        SetAndEnsureDirectory(directoryPath);
+    }
+
     public static string GetDataDirectory()
     {
         if (!string.IsNullOrEmpty(_resolvedDataDirectory))

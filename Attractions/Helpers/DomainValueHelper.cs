@@ -137,4 +137,38 @@ public static class DomainValueHelper
     {
         return sourceList.FirstOrDefault(f => f.FeatureId == featureId)?.Value;
     }
+
+    public static string FormatOfferStatus(Offer offer)
+    {
+        ArgumentNullException.ThrowIfNull(offer);
+
+        if (offer.Status == OfferStatus.Withdrawn)
+        {
+            return "Wycofana";
+        }
+
+        if (offer.Date.Date == DateTime.Today)
+        {
+            return "Zaplanowana (DZISIAJ)";
+        }
+
+        if (offer.Date.Date > DateTime.Today)
+        {
+            return "Zaplanowana";
+        }
+
+        return "Zaplanowana (termin minął)";
+    }
+
+    public static string FormatPaymentMethod(PaymentMethod method)
+    {
+        return method switch
+        {
+            PaymentMethod.Blik => "BLIK",
+            PaymentMethod.Card => "Karta płatnicza",
+            PaymentMethod.OnlineTransfer => "Szybki przelew online",
+            PaymentMethod.CashAtTicketOffice => "Płatność w kasie na miejscu",
+            _ => method.ToString()
+        };
+    }
 }
